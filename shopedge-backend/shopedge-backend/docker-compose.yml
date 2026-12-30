@@ -5,7 +5,7 @@ services:
     image: mysql:8.0
     container_name: shopedge-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: Darshan
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: shopedge_db
     ports:
       - "3307:3306"
@@ -34,12 +34,12 @@ services:
     environment:
       SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/shopedge_db"
       SPRING_DATASOURCE_USERNAME: "root"
-      SPRING_DATASOURCE_PASSWORD: "Darshan"
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
       SPRING_JPA_HIBERNATE_DDL_AUTO: "update"
-      JWT_SECRET: "your-very-long-secure-secret-key-for-production-shopedge-12345678901234567890"
+      JWT_SECRET: ${JWT_SECRET}
       JWT_EXPIRATION: "3600000"
-      RAZORPAY_KEY_ID: "rzp_test_RIFybs9gcoLRhg"
-      RAZORPAY_KEY_SECRET: "eZOLIQuI1Af6QxNb6CzsR5JB"
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET}
       # Keep existing CORS environment variables (they don't hurt)
       SPRING_WEB_CORS_ALLOWED_ORIGINS: "http://localhost,http://localhost:80,http://localhost:3000,http://127.0.0.1,http://127.0.0.1:80,http://127.0.0.1:3000"
       SPRING_WEB_CORS_ALLOWED_METHODS: "GET,POST,PUT,DELETE,OPTIONS"

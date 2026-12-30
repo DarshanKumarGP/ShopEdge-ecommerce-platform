@@ -31,3 +31,10 @@ yarn-error.log*
 # Eclipse Workspace
 .metadata/
 EOF
+
+# Local credentials (never commit)
+.private/
+.env
+.env.*
+!.env.example
+*test.csv
