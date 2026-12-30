@@ -4,7 +4,7 @@ import { paymentService } from '../services/paymentService';
 import { PaymentOrderRequest, RazorpayResponse, RazorpayOptions } from '../types/payment';
 import toast from 'react-hot-toast';
 
-const RAZORPAY_KEY_ID = 'rzp_test_RIFybs9gcoLRhg';
+const RAZORPAY_KEY_ID = process.env.REACT_APP_RAZORPAY_KEY_ID || '';
 
 export const usePayment = () => {
   const [isProcessing, setIsProcessing] = useState(false);

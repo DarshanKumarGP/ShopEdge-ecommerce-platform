@@ -61,6 +61,7 @@ services:
       dockerfile: Dockerfile
       args:
         - REACT_APP_API_URL=http://localhost:9090
+        - REACT_APP_RAZORPAY_KEY_ID=${RAZORPAY_KEY_ID}
     container_name: shopedge-frontend
     ports:
       - "3000:3000"  # Keep port 3000 as you configured
